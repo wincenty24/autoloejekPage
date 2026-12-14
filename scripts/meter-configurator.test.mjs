@@ -34,6 +34,13 @@ test('checks pulse weight in both units and routes faulty meters to replacement'
   for (const litres of [0, 0.4, 2.5, Infinity]) {
     assert.equal(hasDocumentedReedPulse({ signal: 'reed', litres }), false);
   }
-  assert.equal(nextStep('existing', { condition: 'no', hasPulse: 'yes' }), 'source');
+  assert.equal(nextStep('existing', { condition: 'no', hasPulse: 'yes' }), 'measure');
   assert.equal(nextStep('existing', { condition: 'yes', sized: 'yes', hasPulse: 'no' }), 'existingResult');
+});
+
+test('sizes a new meter directly from measurements with optional refinement', () => {
+  assert.equal(nextStep('start', { hasMeter: 'no' }), 'measure');
+  assert.equal(nextStep('existingResult', {}), 'measure');
+  assert.equal(nextStep('measure', {}), 'result');
+  assert.equal(nextStep('measure', {}, true), 'target');
 });

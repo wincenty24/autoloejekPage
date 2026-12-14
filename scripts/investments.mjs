@@ -118,7 +118,7 @@ export function renderInvestment(project, language) {
       <header class="project-heading"><time datetime="${project.date}">${escape(date)}</time><h1 lang="${escape(contentLanguage)}">${escape(text.title)}</h1><p class="lead" lang="${escape(contentLanguage)}">${escape(text.description.short)}</p></header>
       <img class="project-hero-image" src="${investmentAsset(project, project.coverImage)}" alt="${escape(text.title)}" lang="${escape(contentLanguage)}" width="1200" height="675">
       <div class="project-description" lang="${escape(contentLanguage)}">${renderContent(project, text.description.content)}</div>
-      ${project.gallery.length ? `<div class="project-gallery">${project.gallery.map((filename, index) => `<a href="${investmentAsset(project, filename)}"><img src="${investmentAsset(project, filename)}" alt="${escape(text.title)} — ${index + 1}" lang="${escape(contentLanguage)}" loading="lazy" width="1200" height="900"></a>`).join("")}</div>` : ""}
+      ${project.gallery.length ? `<div class="project-gallery">${project.gallery.map((filename, index) => `<a href="${investmentAsset(project, filename)}"><img src="${investmentAsset(project, filename)}" alt="${escape(text.title)} - ${index + 1}" lang="${escape(contentLanguage)}" loading="lazy" width="1200" height="900"></a>`).join("")}</div>` : ""}
     </article>
     ${back}
   </main>`;

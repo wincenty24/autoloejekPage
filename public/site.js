@@ -189,17 +189,47 @@ window.addEventListener('hashchange', revealHashTarget);
 document.querySelectorAll('[data-visualization]').forEach(visualization => {
   const deviceFrames = new Map([...visualization.querySelectorAll('.viz-assembly-svg')].map(svg => {
     const box = svg.getAttribute('viewBox').split(' ').map(Number);
-    return [svg, {left:box[0], width:box[2]}];
+    return [svg, {left:box[0], width:box[2], height:box[3]}];
   }));
+  const fitSourceHeight = () => {
+    const well = visualization.dataset.device === 'pump' &&
+      visualization.querySelector('[name="pump-source"]:checked').value === 'well';
+    deviceFrames.forEach((frame, svg) => {
+      const box = svg.getAttribute('viewBox').split(' ').map(Number);
+      box[3] = frame.height + (well ? 245 : 0);
+      svg.setAttribute('viewBox', box.join(' '));
+    });
+  };
+  const sensorToggle = visualization.querySelector('[name="tank-level-sensor"]');
+  const updateTankSensor = () => {
+    visualization.querySelectorAll('[data-tank-level-sensor]').forEach(sensor => {
+      sensor.toggleAttribute('hidden', !sensorToggle.checked);
+    });
+  };
+  sensorToggle.addEventListener('change', updateTankSensor);
+  updateTankSensor();
+  const updatePumpSource = () => {
+    fitSourceHeight();
+    const source = visualization.querySelector('[name="pump-source"]:checked').value;
+    visualization.querySelector('[data-tank-sensor-option]').hidden = source !== 'tank';
+    visualization.querySelectorAll('[data-source-image]').forEach(image => {
+      image.toggleAttribute('hidden', image.dataset.sourceImage !== source);
+    });
+  };
+  visualization.querySelectorAll('[name="pump-source"]').forEach(input => {
+    input.addEventListener('change', updatePumpSource);
+  });
+  updatePumpSource();
   const updateDevice = () => {
     const selected = visualization.querySelector('[name="installation-device"]:checked')?.value ?? 'valve';
     visualization.dataset.device = selected;
+    fitSourceHeight();
     visualization.querySelectorAll('[data-device-pump]').forEach(part => {
       part.toggleAttribute('hidden', selected !== 'pump');
     });
     deviceFrames.forEach((frame, svg) => {
       const box = svg.getAttribute('viewBox').split(' ').map(Number);
-      const leftExtension = selected === 'pump' ? 360 : 0;
+      const leftExtension = selected === 'pump' ? 790 : 0;
       const rightReduction = selected === 'pump' ? 380 : 0;
       box[0] = frame.left - leftExtension;
       box[2] = frame.width + leftExtension - rightReduction;
@@ -329,14 +359,37 @@ document.querySelectorAll('[data-visualization]').forEach(visualization => {
     input.addEventListener('change', updateThread);
   });
   updateThread();
+  const wirePicker = visualization.querySelector('[data-hydraulic-wires]');
   const meterTypes = ['compact', 'multi-jet', 'hall'];
   let meterTypeIndex = 0;
   const updateMeterType = () => {
     const selected = meterTypes[meterTypeIndex];
+    const wires = selected === 'compact' ? '2' : '3';
+    wirePicker.value = wires;
+    for (const svg of visualization.querySelectorAll('.viz-assembly-svg')) {
+      const meter = svg.querySelector('[data-part="meter"]');
+      const image = meter.querySelector('[data-meter-type="'+selected+'"] image');
+      const scale = Number(image.getAttribute('width')) / 300;
+      const origin = meter.transform.baseVal.getItem(0).matrix;
+      const left = origin.e + Number(image.getAttribute('x'));
+      const top = origin.f + Number(image.getAttribute('y'));
+      const cable = svg.querySelector('[data-meter-cable]');
+      const pickupX = selected === 'compact' ? 249 : 270;
+      const pickupY = selected === 'compact' ? 35 : selected === 'multi-jet' ? 40 : 21;
+      cable.setAttribute('d', cable.dataset.route + ' H' + (left + scale * pickupX) + ' V' + (top + scale * pickupY));
+    }
     visualization.querySelectorAll('[data-meter-type]').forEach(variant => {
       variant.toggleAttribute('hidden', variant.dataset.meterType !== selected);
     });
   };
+  const selectWires = value => {
+    meterTypeIndex = value === '2' ? 0 : Math.max(1, meterTypeIndex);
+    updateMeterType();
+  };
+  wirePicker.addEventListener('change', () => selectWires(wirePicker.value));
+  if (location.hash === '#wiring-pump' || new URLSearchParams(location.search).get('device') === 'pump') {
+    visualization.querySelector('[name="installation-device"][value="pump"]').click();
+  }
   visualization.querySelectorAll('[data-meter-type-step]').forEach(button => {
     button.addEventListener('click', () => {
       meterTypeIndex = (meterTypeIndex + Number(button.dataset.meterTypeStep) + meterTypes.length) % meterTypes.length;
@@ -405,7 +458,7 @@ document.querySelectorAll('[data-visualization]').forEach(visualization => {
     hidePartPopup();
     updateCheckValve();
   });
-  visualization.querySelectorAll('[name="installation-device"], [name="valve-thread"]').forEach(input => input.addEventListener('change', updateCheckValve));
+  visualization.querySelectorAll('[name="installation-device"], [name="valve-thread"], [name="meter-thread"], [name="pump-source"]').forEach(input => input.addEventListener('change', updateCheckValve));
   visualization.addEventListener('installation-end-change', updateCheckValve);
   updateCheckValve();
 });
@@ -502,12 +555,6 @@ document.querySelectorAll('[data-visualization]').forEach(view => {
   let selected = 'plug';
   const updateTop = () => {
     view.querySelectorAll('[data-top-fitting]').forEach(part => part.toggleAttribute('hidden', part.dataset.topFitting !== selected));
-    view.querySelectorAll('.viz-assembly-svg').forEach(svg => {
-      const box = svg.getAttribute('viewBox').split(' ').map(Number);
-      box[1] = selected === 'vent' ? -230 : -60;
-      box[3] = selected === 'vent' ? 720 : 550;
-      svg.setAttribute('viewBox', box.join(' '));
-    });
   };
   view.querySelectorAll('[data-top-change]').forEach(button => button.addEventListener('click', () => {
     selected = selected === 'plug' ? 'vent' : 'plug';

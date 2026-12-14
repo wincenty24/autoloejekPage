@@ -1,3 +1,4 @@
+import shopSnapshot from './offers-pl.mjs';
 import { meters, nominalFlows } from './catalog.mjs';
 import {
   hasDocumentedReedPulse, defaultPreferredUse, existingMeter, flowSummary, measuredFlow, nextStep, number,
@@ -37,8 +38,6 @@ const headings = {
   start: t('Czy masz już wodomierz zamontowany w instalacji?', 'Do you already have a water meter installed?'),
   existing: t('Jaki wodomierz masz w instalacji?', 'Which water meter is installed?'),
   existingResult: t('Czy możesz zachować obecny wodomierz?', 'Can you keep your existing meter?'),
-  source: t('Z jakiego źródła pobierasz wodę?', 'What is your water source?'),
-  pump: t('Jakie parametry ma pompa?', 'What are your pump specifications?'),
   measure: t('Jaki przepływ zmierzono w miejscu montażu?', 'What flow did you measure at the installation point?'),
   target: t('Czy chcesz zachować określony minimalny przepływ?', 'Do you need to maintain a minimum flow?'),
   installation: t('Jak wygląda istniejąca instalacja?', 'What are your existing installation details?'),
@@ -145,7 +144,6 @@ function measure() {
     <ul>
       <li>${t('Mierz w miejscu planowanego montażu, bez dodatkowych węży.', 'Measure at the installation point without adding hoses.')}</li>
       <li>${t('Otwórz całkowicie zawór i ogranicz równoczesny pobór wody przez innych użytkowników.', 'Open the supply valve fully and measure when other users are drawing little water.')}</li>
-      ${answers.source === 'tap' ? `<li>${t('Mierz wcześnie rano lub późnym wieczorem, poza lokalnym szczytem. Wynik pomaga oszacować maksymalną wydajność, która może się zmieniać w ciągu dnia.', 'Measure early in the morning or late in the evening, outside local peak hours. This estimates maximum available flow, which can vary throughout the day.')}</li>` : ''}
       <li>${t('W miarę możliwości powtórz pomiar kilka razy.', 'Repeat the measurement several times if possible.')}</li>
     </ul></details>
     ${answers.rows.map((row, index) => `<fieldset data-row="${index}">
@@ -173,7 +171,7 @@ function installation() {
   return `<p>${t('Wybierz „Obojętne”, jeśli rozmiar przyłącza nie ma znaczenia. Pola tekstowe możesz zostawić puste.', 'Choose “Any size” if connection size does not matter. You can leave text fields blank.')}</p>
     <div class="mc-grid">
       ${select('connection', t('Średnica przyłącza', 'Supply connection size'), sizes)}
-      ${select('outlet', t('Średnica kranu lub wyjścia pompy', 'Tap or pump outlet size'), sizes)}
+      ${select('outlet', t('Średnica wylotu', 'Outlet size'), sizes)}
       ${select('threadType', t('Rodzaj przyłącza', 'Connection type'), [
         ['', unknown], ['bsp', t('Gwint G (BSPP)', 'G thread (BSPP)')], ['other', t('Inne, np. gwint R lub szybkozłącze', 'Other, e.g. R thread or quick connector')],
       ])}
@@ -183,7 +181,6 @@ function installation() {
         ${field('length', t('Długość przewodów [m]', 'Pipe length [m]'), { numeric: true })}
         ${field('staticPressure', t('Ciśnienie statyczne [bar]', 'Static pressure [bar]'), { numeric: true })}
         ${field('dynamicPressure', t('Ciśnienie dynamiczne [bar]', 'Dynamic pressure [bar]'), { numeric: true })}
-        ${field('pumpCurve', t('Charakterystyka pompy (dane lub link)', 'Pump curve (data or link)'))}
         ${field('elevation', t('Różnica wysokości [m]', 'Elevation difference [m]'))}
         ${field('restrictions', t('Zawory, filtry i inne ograniczenia', 'Valves, filters and other restrictions'))}
         ${field('lowestFlow', t('Najniższy przewidywany przepływ roboczy [l/min]', 'Lowest expected operating flow [L/min]'), { numeric: true })}
@@ -404,16 +401,64 @@ function resultList(choices, group, maxFlow, target, openFirst) {
   const empty = isBest
     ? t('Żaden wariant nie spełnia wszystkich preferowanych kryteriów doboru.', 'No variant meets all preferred sizing criteria.')
     : t('Brak dodatkowych pasujących wariantów.', 'No additional matching variants.');
+  const checked = new Date(shopSnapshot.checked);
+  const recent = Date.now() - checked.getTime() < 3 * 24 * 60 * 60 * 1000;
   return `<section class="mc-result-group mc-result-group--${group}" aria-labelledby="mc-${group}-heading">
     <h4 id="mc-${group}-heading">${heading}</h4>
     ${choices.length ? `<ul class="mc-result-list">${choices.map((choice, index) =>
-      `<li>${meterResult(choice, maxFlow, target, openFirst && index === 0)}</li>`).join('')}</ul>`
+      `<li>${meterResult(choice, maxFlow, target, openFirst && index === 0, recent)}</li>`).join('')}</ul>`
       : `<p class="mc-result-empty">${empty}</p>`}
   </section>`;
 }
 
-function meterResult(choice, maxFlow, target, open) {
+function stockRank(offer, recent) {
+  if (!recent) return 1;
+  return { in: 0, out: 2 }[offer.stock] ?? 1;
+}
+
+function matchingShopOffers(meter, recent) {
+  const stores = new Set();
+  return [...shopSnapshot.offers].sort((a, b) => stockRank(a, recent) - stockRank(b, recent)).filter(offer => {
+    const matchesVariant = offer.manufacturer === meter.manufacturer && offer.model === meter.model
+      && offer.dn === meter.dn && offer.q3 === meter.q3 && offer.litres === meter.pulse.litres
+      && offer.hot === (meter.temperature[0] >= 30) && (!offer.length || offer.length === meter.length);
+    if (!matchesVariant || stores.has(offer.store) || stores.size >= 5) return false;
+    stores.add(offer.store);
+    return true;
+  });
+}
+
+function shopCount(count) {
+  const unit = count === 1 ? t('sklep', 'shop') : count >= 2 && count <= 4 ? t('sklepy', 'shops') : t('sklepów', 'shops');
+  return `<span class="mc-shop-count"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>${count} ${unit}</span>`;
+}
+
+function shopOffers(meter, matches, recent) {
+  const checked = new Date(shopSnapshot.checked);
+  const date = checked.toLocaleDateString(lang);
+  const listings = matches.map(offer => {
+    const status = !recent ? t('Sprawdź aktualność w sklepie', 'Check current details at the shop')
+      : offer.stock === 'in' ? t('Dostępny według sklepu', 'In stock according to retailer')
+      : offer.stock === 'out' ? t('Brak w magazynie', 'Out of stock')
+      : t('Dostępność do potwierdzenia', 'Availability unconfirmed');
+    const price = recent && offer.price > 0 ? new Intl.NumberFormat(lang, { style:'currency', currency:'PLN' }).format(offer.price) : '';
+    return `<li><a href="${escape(offer.url)}">${escape(offer.store)}</a> · ${[price, status].filter(Boolean).join(' · ')}
+      <small>${t('Wariant według opisu sklepu', 'Variant matched by retailer description')}${offer.sellerCode ? ' · ' + escape(offer.sellerCode) : ''}</small></li>`;
+  });
+  const lookup = meter.mpn ? `"${meter.mpn}"` : [
+    meter.manufacturer, meter.model, 'DN' + meter.dn, 'Q3 ' + meter.q3, meter.length + ' mm', meter.pulse.litres + ' l/imp',
+  ].join(' ');
+  const query = lookup + ' (site:aqua24.pl OR site:skleparmatura.pl)';
+  return `<section class="mc-shopping"><h5>${t('Oferty z dostawą do Polski', 'Offers for delivery to Poland')}</h5>
+    ${listings.length ? `<ul>${listings.join('')}</ul><small>${t('Ostatnie sprawdzenie', 'Last checked')}: ${date}</small>`
+      : `<p>${t('Brak sprawdzonej oferty dla tego wariantu.', 'No checked listing for this variant.')}</p>`}
+    <p><a href="https://www.google.com/search?gl=pl&amp;q=${encodeURIComponent(query)}">${t('Wyszukaj model w polskich sklepach', 'Search Polish shops for this model')}</a></p>
+  </section>`;
+}
+
+function meterResult(choice, maxFlow, target, open, recent) {
   const { meter, q3, usage, reserve, lowerRange } = choice;
+  const offers = matchingShopOffers(meter, recent);
   const rate = toCubicMetresPerHour(target ?? maxFlow);
   const loss = pressureLoss(rate, [meter, { kv: number(answers.valveKv) }]);
   const valve = number(answers.valveKv);
@@ -423,10 +468,12 @@ function meterResult(choice, maxFlow, target, open) {
       <span class="mc-result-name">
         ${escape(meter.manufacturer)} ${escape(meter.model)} · DN${meter.dn}
         <small>Q3 ${format(q3)} l/min · ${t('Woda', 'Water')} ${meter.temperature.map(format).join('–')} °C · ${pulseWeight(meter.pulse)}</small>
+        ${shopCount(offers.length)}
       </span>
       <span class="mc-result-usage">${format(usage * 100)}% Q3</span>
     </summary>
     <div class="mc-result">
+      ${shopOffers(meter, offers, recent)}
       ${flowRangeChart(choice, maxFlow)}
       <dl>
         <div><dt>Q3</dt><dd>${format(meter.q3)} m³/h · ${format(q3)} l/min</dd></div>
@@ -496,17 +543,6 @@ const steps = {
       yesNoUnknown)}</div>
     ${existingMeterEmail()}`,
   existingResult,
-  source: () => choices('source', [
-    ['tap', t('Kran z publicznej sieci wodociągowej', 'Tap supplied by the public water network')],
-    ['pump', t('Pompa, np. głębinowa lub powierzchniowa', 'Pump, e.g. submersible or surface')],
-    ['other', t('Inne źródło wody', 'Other water source')],
-  ]),
-  pump: () => `<div class="mc-grid">
-    ${field('pumpModel', t('Producent i model (opcjonalnie)', 'Manufacturer and model (optional)'))}
-    ${field('pumpFlow', t('Przepływ z tabliczki [l/min] (opcjonalnie)', 'Rated flow [L/min] (optional)'), { numeric: true })}
-    ${field('pumpHead', t('Ciśnienie [bar] lub wysokość podnoszenia [m] (opcjonalnie)', 'Pressure [bar] or head [m] (optional)'))}
-    </div>` + notes('Parametry podane na tabliczce znamionowej pompy mają charakter pomocniczy. Rzeczywisty przepływ zależy od charakterystyki pompy, wysokości podnoszenia, długości i średnicy przewodów oraz pozostałych oporów hydraulicznych instalacji.',
-      'Pump nameplate specifications are a reference. Actual flow depends on the pump curve, elevation, pipe length and diameter, and other hydraulic losses.'),
   measure,
   target: () => `${choices('wantsMinimum', yesNo)}${answers.wantsMinimum === 'yes'
     ? field('minimum', t('Minimalny akceptowalny przepływ [l/min]', 'Minimum acceptable flow [L/min]'), { numeric: true, required: true }) : ''}
@@ -557,7 +593,8 @@ function render(focus = false) {
       ${history.length > 1 ? button('back', t('Wstecz', 'Back')) : ''}
       ${step === 'result' ? '' : `<button type="submit" class="mc-primary">${step === 'existingResult'
         ? t('Przejdź do doboru nowego wodomierza', 'Choose a new meter')
-        : step === 'installation' ? t('Pokaż wynik', 'Show result') : t('Dalej', 'Continue')}</button>`}
+        : ['measure', 'installation'].includes(step) ? t('Pokaż wynik', 'Show result') : t('Dalej', 'Continue')}</button>`}
+      ${step === 'measure' ? `<button type="submit" value="refine">${t('Uwzględnij dodatkowe parametry instalacji', 'Include additional installation details')}</button>` : ''}
       ${history.length > 1 ? button('reset', t('Zacznij od nowa', 'Start over')) : ''}
     </div>
   </form>`;
@@ -607,7 +644,7 @@ root.addEventListener('submit', event => {
     return;
   }
   if (step === 'installation') answers.advanced = form.querySelector('[data-advanced]').open;
-  const next = nextStep(step, answers);
+  const next = nextStep(step, answers, event.submitter?.value === 'refine');
   if (next) {
     history.push(next);
     render(true);

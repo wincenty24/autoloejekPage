@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="424" viewBox="0 0 360 424" role="img" aria-labelledby="title desc">
+  <title id="title">Sterownik Autolejek</title>
+  <desc id="desc">Czarna obudowa z wyświetlaczem postępu nalewania, szesnastoma klawiszami i czterema dławnicami.</desc>
+  <defs>
+    <linearGradient id="case" x2=".85" y2="1"><stop stop-color="#424348"/><stop offset=".5" stop-color="#232427"/><stop offset="1" stop-color="#37373a"/></linearGradient>
+    <linearGradient id="steel" x2="1" y2=".6"><stop stop-color="#787875"/><stop offset=".4" stop-color="#f0efdc"/><stop offset=".65" stop-color="#a8a79e"/><stop offset="1" stop-color="#62625f"/></linearGradient>
+    <linearGradient id="gland"><stop stop-color="#939394"/><stop offset=".3" stop-color="#dededa"/><stop offset=".7" stop-color="#f3f1e9"/><stop offset="1" stop-color="#9d9c99"/></linearGradient>
+    <linearGradient id="shine" x2=".6" y2="1"><stop stop-color="white" stop-opacity=".16"/><stop offset=".48" stop-color="white" stop-opacity="0"/><stop offset="1" stop-opacity=".26"/></linearGradient>
+    <pattern id="ridges" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 1h3" stroke="#fff" stroke-opacity=".04"/></pattern>
+    <g id="screw"><circle r="7" fill="#17181a"/><circle r="5.3" fill="url(#steel)"/><path d="M-3 0h6M0-3v6" stroke="#414144" stroke-width="1.5" transform="rotate(32)"/></g>
+    <g id="port"><rect x="-20" width="40" height="17" rx="3" fill="#b9b8b2"/><path d="M-21 8h42l-2 17-8 9h-22l-8-9z" fill="url(#gland)" stroke="#999995"/></g>
+  </defs>
+  <g transform="translate(0 376)"><use href="#port" x="85"/><use href="#port" x="149"/><use href="#port" x="212"/><use href="#port" x="275"/></g>
+  <rect x="10" y="5" width="340" height="372" rx="4" fill="url(#case)" stroke="#161618" stroke-width="3"/>
+  <rect x="18" y="13" width="324" height="356" rx="3" fill="url(#ridges)" stroke="#151518"/>
+  <g stroke="#48484b" fill="none"><rect x="25" y="19" width="310" height="343" rx="8"/><rect x="29" y="23" width="302" height="335" rx="8"/></g>
+  <g><use href="#screw" x="63" y="48"/><use href="#screw" x="299" y="48"/><use href="#screw" x="64" y="285"/><use href="#screw" x="299" y="285"/></g>
+  <rect x="83" y="17" width="196" height="139" rx="12" fill="url(#case)" stroke="#555458"/>
+  <rect x="96" y="32" width="170" height="92" rx="3" fill="#121316" stroke="#55565a"/>
+  <rect x="101" y="38" width="159" height="80" fill="#081022"/>
+  <g fill="#e1e9f2" font-family="monospace" font-size="15"><text x="105" y="55">L:  1800</text><text x="145" y="76">23</text><text x="105" y="96">%:  1</text><text x="105" y="115">L/m:17</text></g>
+  <path d="M105 80h133m-133 20h133m0-60v76m11-72q-10 14 0 15q10-1 0-15z" fill="none" stroke="#c7d1de"/>
+  <g><use href="#screw" x="88" y="25"/><use href="#screw" x="272" y="25"/><use href="#screw" x="89" y="146"/><use href="#screw" x="272" y="146"/></g>
+  <rect x="87" y="164" width="192" height="208" rx="5" fill="#242428" stroke="#424246"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#fff">
+    <g transform="translate(104 191)"><rect width="34" height="34" rx="2" fill="#1019ae" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="26" font-size="25">1</text></g>
+    <g transform="translate(145 191)"><rect width="34" height="34" rx="2" fill="#1019ae" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="26" font-size="25">2</text></g>
+    <g transform="translate(186 191)"><rect width="34" height="34" rx="2" fill="#1019ae" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="26" font-size="25">3</text></g>
+    <g transform="translate(227 191)"><rect width="34" height="34" rx="2" fill="#197719" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="20" font-size="22">✓</text><text x="17" y="31" font-size="7">OK</text></g>
+    <g transform="translate(104 232)"><rect width="34" height="34" rx="2" fill="#1019ae" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="26" font-size="25">4</text></g>
+    <g transform="translate(145 232)"><rect width="34" height="34" rx="2" fill="#1019ae" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="26" font-size="25">5</text></g>
+    <g transform="translate(186 232)"><rect width="34" height="34" rx="2" fill="#1019ae" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="26" font-size="25">6</text></g>
+    <g transform="translate(227 232)"><rect width="34" height="34" rx="2" fill="#c99a09" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="20" font-size="22">↻</text><text x="17" y="31" font-size="7">RESET</text></g>
+    <g transform="translate(104 273)"><rect width="34" height="34" rx="2" fill="#1019ae" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="26" font-size="25">7</text></g>
+    <g transform="translate(145 273)"><rect width="34" height="34" rx="2" fill="#1019ae" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="26" font-size="25">8</text></g>
+    <g transform="translate(186 273)"><rect width="34" height="34" rx="2" fill="#1019ae" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="26" font-size="25">9</text></g>
+    <g transform="translate(227 273)"><rect width="34" height="34" rx="2" fill="#b3231c" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="20" font-size="22">×</text><text x="17" y="31" font-size="7">CLEAR</text></g>
+    <g transform="translate(104 314)"><rect width="34" height="34" rx="2" fill="#762480" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="20" font-size="22">↓↑</text><text x="17" y="31" font-size="7">SWITCH</text></g>
+    <g transform="translate(145 314)"><rect width="34" height="34" rx="2" fill="#1019ae" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="26" font-size="25">0</text></g>
+    <g transform="translate(186 314)"><rect width="34" height="34" rx="2" fill="#79797b" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="20" font-size="22">⚙</text><text x="17" y="31" font-size="7">SETTINGS</text></g>
+    <g transform="translate(227 314)"><rect width="34" height="34" rx="2" fill="#574018" stroke="#111"/><rect width="34" height="34" rx="2" fill="url(#shine)"/><text x="17" y="20" font-size="22">←</text><text x="17" y="31" font-size="7">BACK</text></g>
+  </g>
+</svg>

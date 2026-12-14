@@ -346,7 +346,7 @@ function updateTarget() {
   target=settingsError ? Infinity : pulses
   targetField.setAttribute('aria-invalid',String(Boolean(settingsError)))
   get('target-pulses').textContent=Number.isFinite(target)
-    ? target.toLocaleString(document.documentElement.lang || 'pl') : '—'
+    ? target.toLocaleString(document.documentElement.lang || 'pl') : '-'
 }
 
 function render() {

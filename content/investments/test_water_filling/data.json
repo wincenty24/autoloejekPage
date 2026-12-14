@@ -1,6 +1,6 @@
 {
   "id": "test_water_filling",
-  "title": "TEST — Punkt napełniania wody",
+  "title": "TEST - Punkt napełniania wody",
   "date": "2026-09-16",
   "coverImage": "flow-meter-and-solenoid-valve.png",
   "description": {
@@ -12,12 +12,12 @@
       },
       {
         "type": "text",
-        "text": "Wyobraźmy sobie punkt napełniania zbiornika, w którym użytkownik chce odmierzać zadaną ilość wody. Opowieść zaczynamy od sterownika — miejsca ustawiania objętości i obserwowania postępu napełniania."
+        "text": "Wyobraźmy sobie punkt napełniania zbiornika, w którym użytkownik chce odmierzać zadaną ilość wody. Opowieść zaczynamy od sterownika - miejsca ustawiania objętości i obserwowania postępu napełniania."
       },
       {
         "type": "image",
         "src": "autolejek-controller.png",
-        "caption": "1. Sterownik Autolejek — panel użytkownika",
+        "caption": "1. Sterownik Autolejek - panel użytkownika",
         "alt": "Czarny sterownik Autolejek z wyświetlaczem i klawiaturą numeryczną",
         "width": 360
       },
@@ -28,7 +28,7 @@
       {
         "type": "image",
         "src": "flow-meter-and-solenoid-valve.png",
-        "caption": "2. Przepływomierz i zawór — ilustracja układu",
+        "caption": "2. Przepływomierz i zawór - ilustracja układu",
         "alt": "Ilustracja rury w kształcie litery U z przepływomierzem u dołu i zaworem po prawej stronie",
         "width": 680
       },
@@ -39,7 +39,7 @@
       {
         "type": "image",
         "src": "pipe-water-filling.png",
-        "caption": "3. Wypełnienie rury wodą — porównanie",
+        "caption": "3. Wypełnienie rury wodą - porównanie",
         "alt": "Dwie rury: całkowicie wypełniona wodą z zielonym znacznikiem oraz częściowo wypełniona z czerwonym krzyżykiem",
         "width": 600
       },
@@ -54,7 +54,7 @@
   "language": "pl",
   "translations": {
     "en": {
-      "title": "TEST — Water-filling point",
+      "title": "TEST - Water-filling point",
       "description": {
         "short": "Demo entry: text, images and captions in a chosen order. For testing only.",
         "content": [
@@ -69,7 +69,7 @@
           {
             "type": "image",
             "src": "autolejek-controller.png",
-            "caption": "1. Autolejek controller — the user panel",
+            "caption": "1. Autolejek controller - the user panel",
             "alt": "Black Autolejek controller with a display and numeric keypad",
             "width": 360
           },
@@ -80,7 +80,7 @@
           {
             "type": "image",
             "src": "flow-meter-and-solenoid-valve.png",
-            "caption": "2. Flow meter and valve — layout illustration",
+            "caption": "2. Flow meter and valve - layout illustration",
             "alt": "U-shaped pipe illustration with a flow meter at the bottom and a valve on the right",
             "width": 680
           },
@@ -91,7 +91,7 @@
           {
             "type": "image",
             "src": "pipe-water-filling.png",
-            "caption": "3. Water filling the pipe — a comparison",
+            "caption": "3. Water filling the pipe - a comparison",
             "alt": "Two pipes: a full pipe marked with a green tick and a partially filled pipe marked with a red cross",
             "width": 600
           },

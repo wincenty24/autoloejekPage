@@ -18,7 +18,11 @@
       "output": "about-project.html",
       "titleKey": "aboutPageTitle",
       "navKey": "navAbout",
-      "descriptionKey": "aboutLead"
+      "descriptionKey": "aboutLead",
+      "nextPage": {
+        "output": "visualization.html",
+        "navKey": "navVisualization"
+      }
     },
     {
       "source": "component-selection.html",
@@ -33,7 +37,11 @@
       "titleKey": "vizPageTitle",
       "navKey": "navVisualization",
       "descriptionKey": "vizHubLead",
-      "parent": "component-selection.html"
+      "parent": "component-selection.html",
+      "nextPage": {
+        "output": "component-selection.html",
+        "labelKey": "goToComponents"
+      }
     },
     {
       "source": "hydraulic-visualization.html",
@@ -42,22 +50,25 @@
       "navKey": "navVisualization",
       "descriptionKey": "vizLead",
       "parent": "visualization.html",
-      "nextPage": {
-        "output": "electrical-visualization.html",
-        "navKey": "vizElectricalChoice"
-      }
+      "returnToParent": true
     },
     {
-      "source": "electrical-visualization.html",
-      "output": "electrical-visualization.html",
-      "titleKey": "vizElectricPageTitle",
+      "source": "electrical-valve.html",
+      "output": "electrical-valve.html",
+      "titleKey": "vizElectricValveDetail",
       "navKey": "navVisualization",
-      "descriptionKey": "vizElectricHubLead",
+      "descriptionKey": "vizElectricValveDetail",
       "parent": "visualization.html",
-      "nextPage": {
-        "output": "electrical-valve.html",
-        "navKey": "vizElectricValve"
-      }
+      "returnToParent": true
+    },
+    {
+      "source": "electrical-pump.html",
+      "output": "electrical-pump.html",
+      "titleKey": "vizElectricPumpDetail",
+      "navKey": "navVisualization",
+      "descriptionKey": "vizElectricPumpDetail",
+      "parent": "visualization.html",
+      "returnToParent": true
     },
     {
       "source": "water-hammer-visualization.html",
@@ -65,43 +76,8 @@
       "titleKey": "waterHammerPageTitle",
       "navKey": "navVisualization",
       "descriptionKey": "waterHammerLead",
-      "parent": "visualization.html"
-    },
-    {
-      "source": "electrical-valve.html",
-      "output": "electrical-valve.html",
-      "titleKey": "vizElectricValvePageTitle",
-      "navKey": "navVisualization",
-      "descriptionKey": "vizElectricValve",
-      "parent": "electrical-visualization.html",
-      "nextPage": {
-        "output": "electrical-pump.html",
-        "navKey": "vizElectricPump"
-      }
-    },
-    {
-      "source": "electrical-pump.html",
-      "output": "electrical-pump.html",
-      "titleKey": "vizElectricPumpPageTitle",
-      "navKey": "navVisualization",
-      "descriptionKey": "vizElectricLead",
-      "parent": "electrical-visualization.html",
-      "nextPage": {
-        "output": "electrical-flow-meter.html",
-        "navKey": "vizElectricMeter"
-      }
-    },
-    {
-      "source": "electrical-flow-meter.html",
-      "output": "electrical-flow-meter.html",
-      "titleKey": "vizElectricMeterPageTitle",
-      "navKey": "navVisualization",
-      "descriptionKey": "vizElectricMeterLead",
-      "parent": "electrical-visualization.html",
-      "nextPage": {
-        "output": "build-it-yourself.html",
-        "navKey": "navBuild"
-      }
+      "parent": "visualization.html",
+      "returnToParent": true
     },
     {
       "source": "documentation.html",
@@ -130,9 +106,19 @@
       "descriptionKey": "configureLead",
       "parent": "documentation.html",
       "nextPage": {
-        "output": "manual.html",
-        "navKey": "navManual"
+        "output": "first-start.html",
+        "navKey": "configureFirstSetupTitle"
       }
+    },
+    {
+      "source": "first-start.html",
+      "output": "first-start.html",
+      "titleKey": "firstStartPageTitle",
+      "navKey": "configureFirstSetupTitle",
+      "descriptionKey": "firstStartDescription",
+      "parent": "documentation.html",
+      "returnToParent": true,
+      "returnToParentLabelKey": "backToDocumentation"
     },
     {
       "source": "water-meter-finder.html",

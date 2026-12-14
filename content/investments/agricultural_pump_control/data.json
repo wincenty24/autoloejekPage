@@ -1,6 +1,6 @@
 {
   "id": "agricultural_pump_control",
-  "title": "Sterowanie pompą — napełnianie opryskiwaczy i nawadnianie",
+  "title": "Sterowanie pompą - napełnianie opryskiwaczy i nawadnianie",
   "date": "2026-09-16",
   "coverImage": "24v-dc-power-supply-and-protection-assembly.png",
   "description": {
@@ -16,7 +16,7 @@
       },
       {
         "type": "text",
-        "text": "W gospodarstwie pracują dwa rodzaje opryskiwaczy: standardowy opryskiwacz ciągany oraz specjalistyczny opryskiwacz do uprawy truskawek. Autolejek ułatwia ich napełnianie — użytkownik ustawia potrzebną ilość wody, a urządzenie nadzoruje jej odmierzanie i zatrzymuje pompę po osiągnięciu zadanej objętości."
+        "text": "W gospodarstwie pracują dwa rodzaje opryskiwaczy: standardowy opryskiwacz ciągany oraz specjalistyczny opryskiwacz do uprawy truskawek. Autolejek ułatwia ich napełnianie - użytkownik ustawia potrzebną ilość wody, a urządzenie nadzoruje jej odmierzanie i zatrzymuje pompę po osiągnięciu zadanej objętości."
       },
       {
         "type": "text",
@@ -48,7 +48,7 @@
   "language": "pl",
   "translations": {
     "en": {
-      "title": "Pump control — sprayer filling and crop irrigation",
+      "title": "Pump control - sprayer filling and crop irrigation",
       "description": {
         "short": "In this installation, Autolejek controls a water pump used for filling sprayers and irrigating crops. The power and control assembly is shown in the photo below.",
         "content": [

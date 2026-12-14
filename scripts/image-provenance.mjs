@@ -45,11 +45,27 @@ export async function buildProvenanceMap(publicRoot, projects, manifest) {
   return result;
 }
 
+function imageCaption(asset, language, source) {
+  const credit = provenanceLabel(source, language);
+  const photo = asset.startsWith("assets/mainPage/") ||
+    asset.startsWith("assets/investments/") ||
+    asset.startsWith("assets/about-project/") ||
+    asset.startsWith("assets/buildityourself/") ||
+    /^assets\/manual\/images\/controller-(circuit-board|communication|power|relay)-/.test(asset);
+  if (!photo || asset.endsWith(".svg") || source?.kind === "screenshot-diagram") return credit;
+  if (source?.kind === "ai-generated") {
+    return language === "pl" ? "Ilustracja poglądowa wygenerowana przy użyciu AI" : "AI-generated image for illustrative purposes only";
+  }
+  const label = language === "pl" ? "Zdjęcie poglądowe" : "Photo for illustrative purposes only";
+  return credit ? `${label} · ${credit}` : label;
+}
+
 export function annotateImages(html, language, metadata) {
   return html.replace(/<img\b[^>]*>/g, tag => {
     const src = tag.match(/\bsrc="([^"]+)"/)?.[1];
     if (!src) return tag;
-    const text = provenanceLabel(metadata.get(decodeURIComponent(src)), language);
+    const asset = decodeURIComponent(src);
+    const text = imageCaption(asset, language, metadata.get(asset));
     return text ? `${tag}<span class="image-provenance">${text}</span>` : tag;
   });
 }

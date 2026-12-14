@@ -86,6 +86,8 @@ const masterMeters = masterVersions.flatMap(({ name, ratios, documentation }) =>
     : [{ ...masterSizes[1], model: 'JS 10-G1¼-NK', dn: 25, connection: '1″', thread: 'G 1¼″' }];
   return [...masterSizes, ...alternativeSizes].map(size => ({
     ...apator, ...size, ratios, documentation, temperature: [0.1, 50],
+    // Apator price list, JS 6,3-NK Master+, 260 mm, 10 L/pulse.
+    ...(name === 'Master+' && size.model === 'JS 6,3-NK' ? { mpn: '61-3165010-K00' } : {}),
     model: (name === 'Master D+' ? size.model.replace('-NK', '-06-NK') : size.model) + ' ' + name,
     pulse: { ...apator.pulse, litres: size.dn === 40 ? 100 : 10 },
   }));
@@ -125,7 +127,7 @@ export const meters = [
   { ...apator, pulse: apatorOneLitre, model: 'JS 2,5-G1-NK', dn: 20, q3: 2.5, q4: 3.125, connection: '¾″', thread: 'G 1″', length: 130 },
   ...masterMeters,
   ...masterMeters.filter(meter => meter.model.endsWith(' Master+') && meter.length !== 165).map(meter => ({
-    ...meter, model: meter.model.replace('JS ', 'JS130 ').replace('6,3-NK', '6,3/165-NK'), ratios: [80, 40], temperature: [30, 130],
+    ...meter, mpn: undefined, model: meter.model.replace('JS ', 'JS130 ').replace('6,3-NK', '6,3/165-NK'), ratios: [80, 40], temperature: [30, 130],
   })),
   { ...bmeters, temperature: [30, 90], dn: 15, q3: 1.6, q4: 2, connection: '½″', thread: 'G ¾″', length: 110 },
   { ...bmeters, temperature: [30, 90], dn: 15, q3: 2.5, q4: 3.12, connection: '½″', thread: 'G ¾″', length: 110 },

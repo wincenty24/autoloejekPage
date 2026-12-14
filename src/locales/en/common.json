@@ -1,6 +1,6 @@
 {
   "navDocumentation": "Documentation",
-  "documentationPageTitle": "Documentation — Autolejek",
+  "documentationPageTitle": "Documentation - Autolejek",
   "documentationLead": "Guides to building, configuring and using Autolejek.",
   "documentationBuildDescription": "Explore each Autolejek component in detail and learn how to choose the right parts for your installation and adapt the project to your idea.",
   "documentationConfigureDescription": "Learn how to connect and configure the water meter, solenoid valve, and other components that work with the Autolejek controller.",
@@ -15,5 +15,8 @@
   "navManual": "User manual",
   "navProjects": "Projects",
   "navContact": "Contact",
-  "themeToggleLabel": "Night mode"
+  "themeToggleLabel": "Night mode",
+  "backToVisualizations": "Back to visualizations",
+  "backToDocumentation": "Back to documentation",
+  "goToComponents": "Go to component selection"
 }

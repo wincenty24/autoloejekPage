@@ -1,7 +1,7 @@
 {
   "combustionPumpIntro": "Autolejek może automatycznie zatrzymać pompę spalinową, wykorzystując fabryczny wyłącznik silnika, nazywany również kill switchem. Przekaźnik Autolejka zastępuje elektryczne działanie przełącznika: w odpowiednim momencie zwiera albo rozwiera jego obwód.",
   "combustionPumpSwitchTestTitle": "Przykład",
-  "combustionPumpSwitchTestIntro": "Poniższy pomiar pokazuje, jak ustalić zasadę działania kill switcha — czy silnik jest wyłączany przez zwarcie, czy przez rozwarcie obwodu. Przy wyłączonym i zabezpieczonym przed przypadkowym uruchomieniem silniku ustaw multimetr w trybie testu ciągłości (symbol diody lub brzęczyka), a następnie wykonaj pomiar w pozycjach ON i OFF.",
+  "combustionPumpSwitchTestIntro": "Poniższy pomiar pokazuje, jak ustalić zasadę działania kill switcha - czy silnik jest wyłączany przez zwarcie, czy przez rozwarcie obwodu. Przy wyłączonym i zabezpieczonym przed przypadkowym uruchomieniem silniku ustaw multimetr w trybie testu ciągłości (symbol diody lub brzęczyka), a następnie wykonaj pomiar w pozycjach ON i OFF.",
   "combustionPumpProbePointsTitle": "Punkty pomiarowe zaznaczone na niebiesko",
   "combustionPumpProbePointsText": "Niebieskie okręgi wskazują miejsca przyłożenia sond multimetru.",
   "combustionPumpSwitchOnAlt": "Przełącznik pompy w pozycji ON podczas pomiaru ciągłości; sondy przyłożone w punktach zaznaczonych na niebiesko, a multimetr wskazuje OL",

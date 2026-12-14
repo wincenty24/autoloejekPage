@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="326" viewBox="0 0 260 326">
+  <defs>
+    <linearGradient id="wall"><stop stop-color="#656d71"/><stop offset=".23" stop-color="#c5c6be"/><stop offset=".77" stop-color="#9a9d97"/><stop offset="1" stop-color="#606b70"/></linearGradient>
+    <linearGradient id="inside"><stop stop-color="#555e61"/><stop offset=".55" stop-color="#9ea5a4"/><stop offset="1" stop-color="#606b6d"/></linearGradient>
+    <linearGradient id="water" x2=".3" y2="1"><stop stop-color="#40b8cd"/><stop offset=".55" stop-color="#198eaf"/><stop offset="1" stop-color="#116681"/></linearGradient>
+  </defs>
+  <path d="M12 30C12 0 234 0 234 30V291C234 330 12 330 12 291Z" fill="url(#wall)" stroke="#616c70" stroke-width="3"/>
+  <ellipse cx="123" cy="30" rx="109" ry="22" fill="url(#inside)" stroke="#ced1c9" stroke-width="4"/>
+  <path d="M28 34Q123 5 218 34V290C218 317 28 317 28 290Z" fill="url(#inside)"/>
+  <path d="M28 132Q123 105 218 132V290C218 317 28 317 28 290Z" fill="url(#water)"/>
+  <ellipse cx="123" cy="132" rx="95" ry="14" fill="#67d1db"/>
+  <path d="M57 132q17-4 36 0t36 0m17 3q19-4 34-1" fill="none" stroke="#bceff0" stroke-width="2"/>
+  <path d="M228 258h31v24h-31z" fill="#687980" stroke="#43545b" stroke-width="2"/>
+  <rect x="231" y="254" width="9" height="32" rx="2" fill="#879399"/>
+</svg>

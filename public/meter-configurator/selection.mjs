@@ -106,14 +106,12 @@ export function selectMeters(input, catalog = meters) {
       || a.q3 - b.q3);
 }
 
-export function nextStep(step, answers) {
+export function nextStep(step, answers, refine = false) {
   switch (step) {
-    case 'start': return answers.hasMeter === 'yes' ? 'existing' : 'source';
-    case 'existing': return existingMeter(answers).status === 'replace' ? 'source' : 'existingResult';
-    case 'existingResult': return 'source';
-    case 'source': return answers.source === 'pump' ? 'pump' : 'measure';
-    case 'pump': return 'measure';
-    case 'measure': return 'target';
+    case 'start': return answers.hasMeter === 'yes' ? 'existing' : 'measure';
+    case 'existing': return existingMeter(answers).status === 'replace' ? 'measure' : 'existingResult';
+    case 'existingResult': return 'measure';
+    case 'measure': return refine ? 'target' : 'result';
     case 'target': return 'installation';
     case 'installation': return 'result';
     default: return null;

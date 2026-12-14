@@ -56,18 +56,18 @@ function escapeHtml(value) {
 
 function renderMeterCatalogue(language) {
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
-  const flow = value => value == null ? "—" : number.format(value * 1000 / 60);
+  const flow = value => value == null ? "-" : number.format(value * 1000 / 60);
   const catalogue = [...meters, ...andromedaReferences, ...modularMeterReferences].sort((a, b) =>
     a.manufacturer.localeCompare(b.manufacturer, language) || a.dn - b.dn ||
     a.q3 - b.q3 || a.model.localeCompare(b.model, language));
   return catalogue.map(meter => {
     const horizontal = meter.ranges.find(range => range.position === "horizontal-up");
     const temperature = meter.temperature?.map(value => number.format(value)).join("–");
-    const pulse = meter.pulse.litres == null ? "—" : `${number.format(meter.pulse.litres)} L`;
+    const pulse = meter.pulse.litres == null ? "-" : `${number.format(meter.pulse.litres)} L`;
     const separateModule = meter.pulse.retrofit ? (language === "pl" ? " · osobny moduł" : " · separate module") : "";
-    const pressureLoss = meter.kv > 0 && meter.q3 >= 2.4 ? number.format((2.4 / meter.kv) ** 2) : "—";
+    const pressureLoss = meter.kv > 0 && meter.q3 >= 2.4 ? number.format((2.4 / meter.kv) ** 2) : "-";
     const cells = [meter.dn, meter.connection, flow(horizontal?.q1), flow(horizontal?.q2),
-      flow(meter.q3), flow(meter.q4), temperature ? `${temperature} °C` : meter.temperatureClasses?.join(" / ") ?? "—",
+      flow(meter.q3), flow(meter.q4), temperature ? `${temperature} °C` : meter.temperatureClasses?.join(" / ") ?? "-",
       `${meter.pulse.model} · ${pulse}${separateModule}`, pressureLoss];
     const name = escapeHtml(`${meter.manufacturer} ${meter.model}`);
     return `<tr data-dn="${meter.dn}" data-q3="${meter.q3}"><th scope="row"><a href="${escapeHtml(meter.documentation)}">${name}</a></th>${
@@ -120,7 +120,7 @@ function replaceTranslatedAttributes(html, dictionary, language, dataAttribute, 
 }
 
 function applyTranslations(template, dictionary, language) {
-  let html = template;
+  let html = template.replaceAll("/{lang}/", `/${language}/`);
   const elementPattern = /<([a-zA-Z][\w:-]*)([^>]*\sdata-i18n="([^"]+)"[^>]*)>([\s\S]*?)<\/\1>/g;
 
   html = html.replace(elementPattern, (_match, tagName, attributes, key) => {
@@ -153,6 +153,10 @@ function makeLanguageOptions(page, language, dictionaries) {
   }).join("");
 }
 
+function faviconLink(prefix = "") {
+  return `<link rel="icon" type="image/png" sizes="96x96" href="${prefix}favicon.png">`;
+}
+
 function addMetadata(html, page, language, dictionary) {
   const canonical = new URL(pageUrl(language, page.output), config.baseUrl).href;
   const alternates = config.languages.map(code => {
@@ -164,7 +168,7 @@ function addMetadata(html, page, language, dictionary) {
 
   html = html.replace(/<html\b[^>]*>/, `<html lang="${language}">`);
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(requireTranslation(dictionary, page.titleKey, language))}</title>`);
-  html = html.replace("</head>", `<meta name="description" content="${escapeHtml(requireTranslation(dictionary, page.descriptionKey, language))}"><link rel="canonical" href="${canonical}">${alternates.join("")}</head>`);
+  html = html.replace("</head>", `<meta name="description" content="${escapeHtml(requireTranslation(dictionary, page.descriptionKey, language))}"><link rel="canonical" href="${canonical}">${alternates.join("")}${faviconLink("../")}</head>`);
   return html;
 }
 
@@ -209,6 +213,12 @@ function orderSections(html) {
 }
 
 function addNextPageLink(html, page, language, dictionary) {
+  if (page.returnToParent) {
+    const parent = config.pages.find(item => item.output === page.parent);
+    const label = escapeHtml(requireTranslation(dictionary, page.returnToParentLabelKey ?? "backToVisualizations", language));
+    const link = `<div class="next-page"><a class="next-page-link" href="${escapeHtml(parent.output)}"><span aria-hidden="true">←</span><span>${label}</span></a></div>`;
+    return html.replace("</main>", `${link}</main>`);
+  }
   if (page.output === "index.html" || page.footerOnly || (page.parent && !page.nextPage)) return html;
   let nextPage = page.nextPage;
   if (!nextPage) {
@@ -216,9 +226,10 @@ function addNextPageLink(html, page, language, dictionary) {
     const currentIndex = sequence.findIndex(item => item.source === page.source);
     nextPage = sequence[(currentIndex + 1) % sequence.length];
   }
-  const label = escapeHtml(requireTranslation(dictionary, "nextPageLabel", language));
-  const title = escapeHtml(requireTranslation(dictionary, nextPage.navKey, language));
-  const link = `<div class="next-page"><a class="next-page-link" href="${escapeHtml(nextPage.output)}"><span>${label}: ${title}</span><span aria-hidden="true">→</span></a></div>`;
+  const label = nextPage.labelKey
+    ? requireTranslation(dictionary, nextPage.labelKey, language)
+    : `${requireTranslation(dictionary, "nextPageLabel", language)}: ${requireTranslation(dictionary, nextPage.navKey, language)}`;
+  const link = `<div class="next-page"><a class="next-page-link" href="${escapeHtml(nextPage.output)}"><span>${escapeHtml(label)}</span><span aria-hidden="true">→</span></a></div>`;
   return html.replace("</main>", `${link}</main>`);
 }
 
@@ -226,7 +237,7 @@ function makeRedirect(page) {
   const targets = Object.fromEntries(config.languages.map(language => [language, pageUrl(language, page.output).slice(1)]));
   const fallback = targets.en;
   const canonical = new URL(pageUrl(config.defaultLanguage, page.output), config.baseUrl).href;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autolejek</title><link rel="canonical" href="${canonical}"><noscript><meta http-equiv="refresh" content="0;url=${escapeHtml(fallback)}"></noscript><script>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autolejek</title>${faviconLink()}<link rel="canonical" href="${canonical}"><noscript><meta http-equiv="refresh" content="0;url=${escapeHtml(fallback)}"></noscript><script>
 const targets = ${JSON.stringify(targets)};
 const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
 const language = preferences.map(locale => locale?.toLowerCase().split("-")[0])
@@ -264,7 +275,7 @@ for (const page of buildPages) {
 
   for (const language of config.languages) {
     const content = page.investment ? investmentText(page.investment, language).text : null;
-    const dictionary = content ? { ...dictionaries[language], investmentPageTitle: `${content.title} — Autolejek`, investmentPageDescription: content.description.short } : dictionaries[language];
+    const dictionary = content ? { ...dictionaries[language], investmentPageTitle: `${content.title} - Autolejek`, investmentPageDescription: content.description.short } : dictionaries[language];
     let html = applyTranslations(template, dictionary, language);
     if (page.investment) {
       html = html.replace(/<main>[\s\S]*?<\/main>/, () => renderInvestment(page.investment, language));
@@ -287,6 +298,18 @@ for (const page of buildPages) {
   }
 
   await writeFile(path.join(outputRoot, page.output), makeRedirect(page));
+}
+
+// Keep bookmarks to the former electrical pages working in both languages.
+for (const name of ['visualization', 'flow-meter']) {
+  const output = `electrical-${name}.html`;
+  for (const language of config.languages) {
+    const target = name === 'flow-meter' ? 'hydraulic-visualization.html#installation-diagram'
+      : 'visualization.html#detailed-electrical-installation';
+    await writeFile(path.join(outputRoot, language, output),
+      `<!doctype html><html lang="${language}"><meta charset="utf-8"><title>Autolejek</title>${faviconLink("../")}<meta http-equiv="refresh" content="0;url=${target}"><a href="${target}">Autolejek</a></html>`);
+  }
+  await writeFile(path.join(outputRoot, output), makeRedirect({output}));
 }
 
 const sitemapEntries = config.languages.flatMap(language => buildPages.map(page => {

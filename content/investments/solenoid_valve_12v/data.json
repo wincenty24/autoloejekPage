@@ -1,6 +1,6 @@
 {
   "id": "solenoid_valve_12v",
-  "title": "Elektrozawór 12 V — prosta instalacja przy kranie",
+  "title": "Elektrozawór 12 V - prosta instalacja przy kranie",
   "date": "2026-09-17",
   "coverImage": "12v-solenoid-valve-and-quick-coupling.png",
   "description": {
@@ -32,7 +32,7 @@
   "language": "pl",
   "translations": {
     "en": {
-      "title": "12 V solenoid valve — a simple installation at the tap",
+      "title": "12 V solenoid valve - a simple installation at the tap",
       "description": {
         "short": "One of the simplest Autolejek configurations: a 12 V solenoid valve and a flow meter connected to the existing water supply to a tap.",
         "content": [

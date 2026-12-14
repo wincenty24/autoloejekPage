@@ -114,8 +114,8 @@ function stateLabel(state) {
   return t(state[0].toUpperCase() + state.slice(1));
 }
 
-const simulator = document.querySelector("[data-electrical-simulator]");
-const pcbVoltage = simulator.querySelector('#pcb-voltage');
+function initializeSimulator(simulator) {
+const pcbVoltage = simulator.querySelector('[data-pcb-voltage]');
 
 function updateVinLabels() {
   simulator.querySelectorAll('[data-pcb-vin]').forEach(label => {
@@ -332,7 +332,7 @@ const fuseControl = valveSimulator ?
   '<path class="valve-fuse-break" d="M546 519l22-13 20 15 23-13" fill="none" stroke="#a83b20" stroke-width="6" stroke-linecap="round"/>'+
   '<g transform="translate(640 522) scale(1.5)">'+clickHint(0,0)+'</g>'+
   label(581,571,t('5 V fuse'))+'</g>' : '';
-simulator.querySelector('#pcb-diagram').innerHTML = valveSimulator || meterSimulator
+simulator.querySelector('[data-pcb-diagram]').innerHTML = valveSimulator || meterSimulator
   ? pcbArtworkMarkup+fuseControl
   : '<svg viewBox="0 0 720 740" role="img" aria-label="'+
     t('Autolejek board with five green terminal blocks')+'">'+pcbArtworkMarkup+'</svg>';
@@ -346,10 +346,10 @@ function configureMeterSimulator() {
   const fuseExplanation = simulator.querySelector('#meter-fuse-explanation');
   const wires = simulator.querySelector('[data-meter-wires]');
   const hint = simulator.querySelector('#meter-wiring-hint');
-  const pulseButton = simulator.querySelector('#meter-pulse-toggle');
-  const pulseCount = simulator.querySelector('#meter-pulse-count');
+  const pulseButton = document.querySelector('#meter-pulse-toggle');
+  const pulseCount = document.querySelector('#meter-pulse-count');
   const connector = pcbConnectors.find(item => item.id === 'water-meter');
-  const images = simulator.querySelectorAll('[data-electric-meter]');
+  const assembly = document.getElementById('installation-diagram');
   let blown = false;
   let pulseTimer;
   let flashTimer;
@@ -362,10 +362,12 @@ function configureMeterSimulator() {
   }
   function clearFlash() {
     wires.classList.remove('meter-pulse-active');
+    assembly.classList.remove('meter-pulse-active');
   }
   function emitPulse() {
     count++;
     wires.classList.add('meter-pulse-active');
+    assembly.classList.add('meter-pulse-active');
     clearTimeout(flashTimer);
     flashTimer = setTimeout(clearFlash,180);
     updatePulseControl();
@@ -401,16 +403,13 @@ function configureMeterSimulator() {
     }
     const selectedModel = selector.value;
     const poweredMultiJet = active && selectedModel === 'multi-jet';
-    for (const image of images) {
-      const model = image.dataset.electricMeter;
-      image.toggleAttribute('hidden',model !== selectedModel && !(poweredMultiJet && model === 'multi-jet-powered'));
-    }
+
     hint.textContent = t(poweredMultiJet ? 'Example with a powered 5 V pulse module: 5V, WATER METER and GND. Check the actual meter’s pinout.' :
       active ? 'Active pulse sensor: 5V, WATER METER and GND.' :
       'Passive reed contact: connect WATER METER and GND. Leave 5V unused.');
     const action = t(blown ? 'Replace fuse' : 'Simulate blown fuse');
     fuse.dataset.blown = String(blown);
-    fuse.setAttribute('aria-label',t('5 V fuse')+' — '+action);
+    fuse.setAttribute('aria-label',t('5 V fuse')+' - '+action);
     button.textContent = action;
     status.textContent = t(blown ? '5 V output interrupted' : '5 V output available');
     status.dataset.state = blown ? 'tripped' : 'on';
@@ -418,15 +417,9 @@ function configureMeterSimulator() {
     wires.dataset.energized = String(!blown);
     wires.innerHTML = ['GND','SIG','5V'].slice(0,active ? 3 : 2).map((pin,index) => {
       const x = connector.x+connector.pitch*(index+.5);
-      const side = x+(index === 0 ? -22 : 24);
-      const end = active ? 474+index*6 : 322+index*40;
-      const endY = active ? 861 : 836;
       const color = ['#67b9ff','#ffd369','#ff6479'][index];
-      const lane = active ? 798-index*20 : 758+index*20;
-      const name = active ? terminalLabel(side,lane-7,pin) : terminalLabel(end,830,pin);
-      return '<g class="valve-lead" data-valve-lead="'+pin+'">'+
-        '<path d="M'+x+' '+(connector.y+36)+'V698H'+side+'V'+lane+'H'+end+'V'+endY+'" stroke="'+color+'"/>'+
-        dot(x,connector.y+36,color)+name+'</g>';
+      return '<g data-valve-lead="'+pin+'"><path d="M'+x+' '+(connector.y+36)+'V723" stroke="'+color+'" stroke-width="3"/>'+
+        label(x,748,pin)+dot(x,connector.y+36,color)+'</g>';
     }).join('');
   }
 
@@ -482,7 +475,7 @@ function configureValveSimulator() {
   function render() {
     const fuseAction = t(blown ? 'Replace fuse' : 'Simulate blown fuse');
     fuseModel.dataset.blown = String(blown);
-    fuseModel.setAttribute('aria-label',t('Relay 1 fuse')+' — '+fuseAction);
+    fuseModel.setAttribute('aria-label',t('Relay 1 fuse')+' - '+fuseAction);
     fuseButton.textContent = fuseAction;
     fuseStatus.textContent = t(blown ? 'Fuse blown' : 'Fuse intact');
     fuseStatus.dataset.state = blown ? 'tripped' : 'on';
@@ -770,7 +763,7 @@ function traceCircuit(stages) {
     const terminal = motor.terminals[motor.supply.indexOf(conductor)];
     let continuous = true;
     const segments = stages.slice(0,-1).map(({model,state}) => {
-      if (!terminal && model.role === 'motor-plug') return {status:'—', className:''};
+      if (!terminal && model.role === 'motor-plug') return {status:'-', className:''};
       const path = model.paths?.find(item => item.label === conductor);
       const pair = model.powerContacts?.[lines.indexOf(conductor)];
       const terminals = path ? [path.from,path.to] : pair;
@@ -1003,7 +996,7 @@ function configureCircuit() {
     const headers = stages.map(({model}) => '<th scope="col">'+model.label+'</th>').join('');
     const rows = routes.map(({conductor,terminal,segments,continuous}) => '<tr><th scope="row">'+conductor+'</th>'+
       segments.map(({status,className}) => '<td class="'+className+'">'+status+'</td>').join('')+
-      (terminal ? '<td class="'+(continuous ? 'live' : '')+'">'+terminal+' · '+(continuous ? t('Connected') : t('Interrupted'))+'</td>' : '<td>—</td>')+'</tr>').join('');
+      (terminal ? '<td class="'+(continuous ? 'live' : '')+'">'+terminal+' · '+(continuous ? t('Connected') : t('Interrupted'))+'</td>' : '<td>-</td>')+'</tr>').join('');
     wiring.innerHTML = wiringDiagram(stages,routes) + wireLegend(routes) + '<table><caption>'+t('Power path from supply to motor')+'</caption><thead><tr><th scope="col">'+t('Supply')+'</th>'+
       headers+'</tr></thead><tbody>'+rows+'<tr><th scope="row">PE</th><td class="earth" colspan="'+
       stages.length+'">'+(stages.at(-2).state === 'on' ? t('PE runs through the plug and socket to the motor chassis.') : t('Supply PE ends at the socket. Motor PE ends at the disconnected plug.'))+'</td></tr></tbody></table>';
@@ -1035,3 +1028,6 @@ if (meterSimulator) {
   for (const control of [motorLines,residualProtection,useMcb,pcbVoltage]) control.addEventListener('change',configureCircuit);
   configureCircuit();
 }
+}
+
+document.querySelectorAll("[data-electrical-simulator]").forEach(initializeSimulator);

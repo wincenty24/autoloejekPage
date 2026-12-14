@@ -1,6 +1,6 @@
 {
   "navDocumentation": "Dokumentacja",
-  "documentationPageTitle": "Dokumentacja — Autolejek",
+  "documentationPageTitle": "Dokumentacja - Autolejek",
   "documentationLead": "Instrukcje budowy, konfiguracji i obsługi Autolejka.",
   "documentationBuildDescription": "Poznaj szczegółowo elementy Autolejka i dowiedz się, jak dobrać je do swojej instalacji i dostosować projekt do własnego pomysłu.",
   "documentationConfigureDescription": "Dowiedz się, jak prawidłowo podłączyć i skonfigurować wodomierz, elektrozawór oraz pozostałe elementy współpracujące ze sterownikiem Autolejek.",
@@ -11,9 +11,12 @@
   "navHome": "Autolejek",
   "navAbout": "O projekcie",
   "navBuild": "Zbuduj sam",
-  "navConfigure": "Pierwsza konfiguracja",
+  "navConfigure": "Pierwsze podłączenie",
   "navManual": "Instrukcja obsługi",
   "navProjects": "Projekty",
   "navContact": "Kontakt",
-  "themeToggleLabel": "Tryb nocny"
+  "themeToggleLabel": "Tryb nocny",
+  "backToVisualizations": "Wróć do wizualizacji",
+  "backToDocumentation": "Wróć do dokumentacji",
+  "goToComponents": "Przejdź do doboru komponentów"
 }
