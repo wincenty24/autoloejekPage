@@ -172,6 +172,8 @@
   "vizDetailedInstallation": "Szczegóły instalacji elektrycznej",
   "vizElectricValveDetail": "Szczegóły instalacji elektrycznej - elektrozawór",
   "vizElectricPumpDetail": "Szczegóły instalacji elektrycznej - pompa",
+  "vizElectricPumpSafetyTitle": "Wizualizacja poglądowa",
+  "vizElectricPumpSafetyText": "Schemat służy wyłącznie do celów poglądowych. Przed montażem zawsze skonsultuj projekt instalacji pompy z osobą posiadającą odpowiednie uprawnienia elektryczne. Wykonanie i podłączenie instalacji powierz wyłącznie osobie z odpowiednimi uprawnieniami.",
   "vizValveCardText": "Przełącz przekaźnik i sprawdź, jak przepalenie bezpiecznika wpływa na zasilanie cewki zaworu.",
   "vizPumpCardText": "Prześledź połączenia od źródła zasilania przez stycznik aż do silnika pompy.",
   "vizStartAction": "Otwórz schemat instalacji",

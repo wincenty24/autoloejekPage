@@ -10,7 +10,6 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const sourceRoot = path.join(projectRoot, "src");
 const publicRoot = path.join(projectRoot, "public");
 const outputRoot = path.join(projectRoot, "_site");
-const manualContent = prepareManual(await readFile(path.join(sourceRoot, "includes", "manual-polish.html"), "utf8"));
 const config = JSON.parse(await readFile(path.join(projectRoot, "site.config.json"), "utf8"));
 const usedTranslations = Object.fromEntries(config.languages.map(language => [language, new Set()]));
 const assetVersions = {};
@@ -28,21 +27,6 @@ const buildPages = [...config.pages, ...investments.map(investment => ({
 for (const filename of ["styles.css", "site.js", "theme.js", "electrical-simulator.css", "electrical-simulator.js", "water-hammer.css", "water-hammer.js"]) {
   const contents = await readFile(path.join(publicRoot, filename));
   assetVersions[filename] = createHash("sha256").update(contents).digest("hex").slice(0, 10);
-}
-
-function prepareManual(html) {
-  // Keep imported document IDs separate from the site's controls and repair
-  // the original numbered table-of-contents links after chapter conversion.
-  const ids = new Map([...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) =>
-    [id, id.startsWith("manual-") ? id : `manual-${id}`]));
-  html = html.replace(/\sid="([^"]+)"/g, (_, id) => ` id="${ids.get(id)}"`);
-  html = html.replace(/<a\b([^>]*?)href="#([^"]+)"([^>]*)>/g, (tag, before, id, after) => {
-    const target = ids.get(id) ?? ids.get(`manual-${id.replace(/^\d+-/, "")}`);
-    if (!target) return tag;
-    const marker = tag.includes("data-manual-chapter-link") ? "" : " data-manual-chapter-link";
-    return `<a${before}href="#${target}"${after}${marker}>`;
-  });
-  return `<div lang="pl">${html.replace(/<(table|pre)(?=[\s>])/g, '<$1 tabindex="0"')}</div>`;
 }
 
 function escapeHtml(value) {
@@ -270,8 +254,7 @@ for (const language of config.languages) {
 }
 
 for (const page of buildPages) {
-  const sourceTemplate = await readFile(path.join(sourceRoot, "pages", page.source), "utf8");
-  const template = sourceTemplate.replace("<!-- MANUAL_POLISH_CONTENT -->", manualContent);
+  const template = await readFile(path.join(sourceRoot, "pages", page.source), "utf8");
 
   for (const language of config.languages) {
     const content = page.investment ? investmentText(page.investment, language).text : null;

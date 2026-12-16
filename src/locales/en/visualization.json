@@ -172,6 +172,8 @@
   "vizDetailedInstallation": "Detailed electrical installation",
   "vizElectricValveDetail": "Detailed electrical installation - Solenoid valve",
   "vizElectricPumpDetail": "Detailed electrical installation - Pump",
+  "vizElectricPumpSafetyTitle": "For illustration only",
+  "vizElectricPumpSafetyText": "This diagram is for illustration only. Always have a certified electrical professional review the pump installation design before work begins. Only a professional with the appropriate electrical qualifications may install and connect the pump.",
   "vizValveCardText": "Switch the relay and see how a blown fuse interrupts power to the valve coil.",
   "vizPumpCardText": "Follow the wiring from the power supply through the contactor to the pump motor.",
   "vizStartAction": "Open the installation diagram",
