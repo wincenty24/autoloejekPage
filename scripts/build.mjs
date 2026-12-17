@@ -13,6 +13,7 @@ const outputRoot = path.join(projectRoot, "_site");
 const config = JSON.parse(await readFile(path.join(projectRoot, "site.config.json"), "utf8"));
 const usedTranslations = Object.fromEntries(config.languages.map(language => [language, new Set()]));
 const assetVersions = {};
+const manualPdf = "assets/manual/manualPolish.pdf";
 const investments = await loadInvestments(process.env.INVESTMENTS_DIR ? path.resolve(projectRoot, process.env.INVESTMENTS_DIR) : path.join(projectRoot, "content", "investments"));
 const provenanceManifest = JSON.parse(await readFile(path.join(projectRoot, "content", "image-provenance.json"), "utf8"));
 const imageProvenance = await buildProvenanceMap(publicRoot, investments, provenanceManifest);
@@ -24,7 +25,7 @@ const buildPages = [...config.pages, ...investments.map(investment => ({
   investment
 }))];
 
-for (const filename of ["styles.css", "site.js", "theme.js", "electrical-simulator.css", "electrical-simulator.js", "water-hammer.css", "water-hammer.js"]) {
+for (const filename of ["styles.css", "site.js", "theme.js", "electrical-simulator.css", "electrical-simulator.js", "water-hammer.css", "water-hammer.js", manualPdf]) {
   const contents = await readFile(path.join(publicRoot, filename));
   assetVersions[filename] = createHash("sha256").update(contents).digest("hex").slice(0, 10);
 }
@@ -161,6 +162,7 @@ function adjustAssetPaths(html) {
     .replaceAll('href="styles.css"', `href="../styles.css?v=${assetVersions["styles.css"]}"`)
     .replaceAll('href="meter-configurator/', 'href="../meter-configurator/')
     .replaceAll('src="meter-configurator/', 'src="../meter-configurator/')
+    .replaceAll(`href="${manualPdf}`, `href="../${manualPdf}?v=${assetVersions[manualPdf]}`)
     .replaceAll('href="assets/', 'href="../assets/')
     .replaceAll('src="assets/', 'src="../assets/')
     .replace(/\bsrcset="([^"]*)"/g, (_, candidates) =>

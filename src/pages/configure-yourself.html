@@ -53,34 +53,63 @@
               </figure>
             </li>
             <li>
+              <p><strong data-i18n="configureTerminalStrip"></strong> <span data-i18n="configureTerminalStripNote"></span></p>
               <figure class="guide-figure guide-figure-contain">
                 <img src="assets/buildityourself/terminal-wire-strip.webp" width="580" height="380" loading="lazy" alt="" data-i18n-alt="configureTerminalStripAlt">
               </figure>
             </li>
             <li data-i18n="configureTerminalFerrules"></li>
             <li>
-              <p data-i18n="configureTerminalUnplug"></p>
-              <figure class="guide-figure guide-figure-contain">
-                <svg class="connection-board" viewBox="-20 -20 760 790" width="760" height="790" role="img" data-i18n-aria-label="configureTerminalBlockAlt">
-                  <use href="assets/buildityourself/connection-board.svg#board"></use>
-                  <g fill="#eff7fb" font-family="sans-serif" font-size="12" font-weight="700" aria-hidden="true">
-                    <text x="76" y="627" data-i18n="boardRelay1"></text>
-                    <text x="194" y="627" data-i18n="boardRelay2"></text>
-                    <text x="356" y="627" data-i18n="boardWaterMeter"></text>
-                    <text x="517" y="627" data-i18n="boardSensor"></text>
-                  </g>
-                  <rect x="351" y="630" width="148" height="74" rx="2" fill="none" stroke="#fff" stroke-width="3"/>
-                  <rect x="351" y="630" width="148" height="74" rx="2" fill="none" stroke="#ff5259" stroke-width="1.8"/>
-                  <circle cx="490" cy="613" r="16" fill="#b91720" stroke="#fff" stroke-width="2"/>
-                  <text x="490" y="619" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" fill="#fff">3</text>
-                </svg>
-              </figure>
+              <p><strong data-i18n="configureMeterPlug"></strong> <span data-i18n="configureTerminalUnplug"></span></p>
+              <div class="manual-shot-grid">
+                <figure class="guide-figure guide-figure-contain">
+                  <svg class="connection-board" viewBox="-20 -20 760 790" width="760" height="790" role="img" data-i18n-aria-label="configureTerminalBlockAlt">
+                    <use href="assets/buildityourself/connection-board.svg#board"></use>
+                    <g fill="#eff7fb" font-family="sans-serif" font-size="12" font-weight="700" aria-hidden="true">
+                      <text x="76" y="627" data-i18n="boardRelay1"></text>
+                      <text x="194" y="627" data-i18n="boardRelay2"></text>
+                      <text x="356" y="627" data-i18n="boardWaterMeter"></text>
+                      <text x="517" y="627" data-i18n="boardSensor"></text>
+                    </g>
+                    <g class="board-removal" aria-hidden="true">
+                      <use href="assets/buildityourself/connection-board.svg#header-3" x="356" y="633"></use>
+                      <use class="board-lift-arrow" href="assets/buildityourself/connection-board.svg#lift-arrow" x="425" y="587"></use>
+                      <use class="board-plug" href="assets/buildityourself/connection-board.svg#meter-plug"></use>
+                    </g>
+                    <rect x="351" y="630" width="148" height="74" rx="2" fill="none" stroke="#fff" stroke-width="3"/>
+                    <rect x="351" y="630" width="148" height="74" rx="2" fill="none" stroke="#ff5259" stroke-width="1.8"/>
+                    <circle cx="490" cy="613" r="16" fill="#b91720" stroke="#fff" stroke-width="2"/>
+                    <text x="490" y="619" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" fill="#fff">3</text>
+                  </svg>
+                </figure>
+                <figure class="guide-figure guide-figure-contain">
+                  <img src="assets/buildityourself/terminal-block-removal.svg" width="640" height="665" loading="lazy" alt="" data-i18n-alt="configureTerminalRemovalAlt">
+                </figure>
+              </div>
             </li>
             <li>
               <p data-i18n="configureTerminalInsertWires"></p>
+              <p data-i18n="threePinPlugCaption"></p>
               <ul>
-                <li><strong data-i18n="meterWiringReedTitle"></strong> <span data-i18n="meterWiringReedText"></span></li>
-                <li><strong data-i18n="meterWiringActiveTitle"></strong> <span data-i18n="meterWiringActiveText"></span></li>
+                <li>
+                  <strong data-i18n="meterWiringReedTitle"></strong> <span data-i18n="meterWiringReedText"></span>
+                  <figure class="guide-figure guide-figure-contain guide-figure-small">
+                    <svg class="connection-board" viewBox="0 0 760 520" width="760" height="520" role="img" data-i18n-aria-label="meterPassivePlugAlt" fill="#fff" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle">
+                      <use href="assets/buildityourself/three-pin-wiring.svg#passive"></use>
+                      <text x="401" y="68" font-size="34" data-i18n="meterSignalLabel"></text>
+                      <text x="101" y="197" fill="#36485e" font-size="26" data-i18n="meterUnusedPin"></text>
+                    </svg>
+                  </figure>
+                </li>
+                <li>
+                  <strong data-i18n="meterWiringActiveTitle"></strong> <span data-i18n="meterWiringActiveText"></span>
+                  <figure class="guide-figure guide-figure-contain guide-figure-small">
+                    <svg class="connection-board" viewBox="0 0 760 520" width="760" height="520" role="img" data-i18n-aria-label="meterPlugPolarityAlt" fill="#fff" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle">
+                      <use href="assets/buildityourself/three-pin-wiring.svg#powered"></use>
+                      <text x="401" y="68" font-size="34" data-i18n="meterSignalLabel"></text>
+                    </svg>
+                  </figure>
+                </li>
               </ul>
               <p class="guide-caveat" data-i18n="meterWiringWarning"></p>
             </li>
@@ -109,11 +138,18 @@
             <figcaption data-i18n="configureGlandsNut"></figcaption>
           </figure>
           <figure class="guide-figure guide-figure-contain">
-            <img src="assets/buildityourself/pg9-przewod.png" width="910" height="364" loading="lazy" alt="" data-i18n-alt="configureGlandsCable">
+            <img src="assets/buildityourself/pg9-valve-cable.svg" width="910" height="364" loading="lazy" alt="" data-i18n-alt="configureValveCableAlt">
             <figcaption data-i18n="configureGlandsCable"></figcaption>
           </figure>
           <p class="dimension-highlight"><strong>U<sub>RELAY1</sub> = U<sub>IN</sub></strong><span data-i18n="relay1VoltageRule"></span></p>
-          <aside class="guide-note"><strong data-i18n="relay1CompatibilityTitle"></strong><p data-i18n="relay1CompatibilityText"></p></aside>
+          <aside class="guide-note">
+            <strong data-i18n="relay1CompatibilityTitle"></strong>
+            <div>
+              <p data-i18n="relay1CompatibilityText"></p>
+              <p data-i18n="relay1CoilPower"></p>
+              <a class="text-link" href="assets/manual/manualPolish.pdf#page=25" target="_blank" rel="noopener noreferrer" data-i18n="relay1PowerManual"></a>
+            </div>
+          </aside>
           <h3 data-i18n="configureTerminalBlockTitle"></h3>
           <ol>
             <li>
@@ -123,30 +159,47 @@
               </figure>
             </li>
             <li>
+              <p><strong data-i18n="configureTerminalStrip"></strong> <span data-i18n="configureTerminalStripNote"></span></p>
               <figure class="guide-figure guide-figure-contain">
                 <img src="assets/buildityourself/terminal-wire-strip.webp" width="580" height="380" loading="lazy" alt="" data-i18n-alt="configureTerminalStripAlt">
               </figure>
             </li>
             <li data-i18n="configureTerminalFerrules"></li>
-            <li data-i18n="configureTerminalUnplug"></li>
+            <li>
+              <p><strong data-i18n="configureValvePlug"></strong> <span data-i18n="configureTerminalUnplug"></span></p>
+              <div class="manual-shot-grid">
+                <figure class="guide-figure guide-figure-contain">
+                  <svg class="connection-board" viewBox="-20 -20 760 790" width="760" height="790" role="img" data-i18n-aria-label="valveBoardAlt">
+                    <use href="assets/buildityourself/connection-board.svg#board"></use>
+                    <g fill="#eff7fb" font-family="sans-serif" font-size="12" font-weight="700" aria-hidden="true">
+                      <text x="76" y="627" data-i18n="boardRelay1"></text>
+                      <text x="194" y="627" data-i18n="boardRelay2"></text>
+                      <text x="356" y="627" data-i18n="boardWaterMeter"></text>
+                      <text x="517" y="627" data-i18n="boardSensor"></text>
+                    </g>
+                    <g class="board-removal" aria-hidden="true">
+                      <use href="assets/buildityourself/connection-board.svg#header-2" x="76" y="633"></use>
+                      <use class="board-lift-arrow" href="assets/buildityourself/connection-board.svg#lift-arrow" x="121" y="587"></use>
+                      <use class="board-plug" href="assets/buildityourself/connection-board.svg#valve-plug"></use>
+                    </g>
+                    <rect x="71" y="630" width="100" height="74" rx="2" fill="none" stroke="#fff" stroke-width="3"/>
+                    <rect x="71" y="630" width="100" height="74" rx="2" fill="none" stroke="#ff5259" stroke-width="1.8"/>
+                    <circle cx="167" cy="599" r="16" fill="#b91720" stroke="#fff" stroke-width="2"/>
+                    <text x="167" y="605" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" fill="#fff">1</text>
+                  </svg>
+                </figure>
+                <figure class="guide-figure guide-figure-contain">
+                  <img src="assets/buildityourself/terminal-block-removal-2-pin.svg" width="640" height="665" loading="lazy" alt="" data-i18n-alt="configureValveRemovalAlt">
+                </figure>
+              </div>
+            </li>
             <li>
               <p data-i18n="relay1ConnectValve"></p>
-              <figure class="guide-figure guide-figure-contain">
-                <svg class="connection-board" viewBox="-20 500 760 260" width="760" height="260" role="img" data-i18n-aria-label="valveBoardAlt">
-                  <use href="assets/buildityourself/connection-board.svg#board"></use>
-                  <g fill="#eff7fb" font-family="sans-serif" font-size="12" font-weight="700" aria-hidden="true">
-                    <text x="76" y="627" data-i18n="boardRelay1"></text>
-                    <text x="194" y="627" data-i18n="boardRelay2"></text>
-                    <text x="356" y="627" data-i18n="boardWaterMeter"></text>
-                    <text x="517" y="627" data-i18n="boardSensor"></text>
-                  </g>
-                  <rect x="71" y="630" width="100" height="74" rx="2" fill="none" stroke="#fff" stroke-width="3"/>
-                  <rect x="71" y="630" width="100" height="74" rx="2" fill="none" stroke="#ff5259" stroke-width="1.8"/>
-                  <circle cx="162" cy="613" r="16" fill="#b91720" stroke="#fff" stroke-width="2"/>
-                  <text x="162" y="619" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" fill="#fff">1</text>
-                </svg>
-              </figure>
               <p class="guide-caveat" data-i18n="relay1PolarityWarning"></p>
+              <figure class="guide-figure guide-figure-contain">
+                <img src="assets/buildityourself/valve-plug-polarity.svg" width="760" height="430" loading="lazy" alt="" data-i18n-alt="valvePlugPolarityAlt">
+                <figcaption data-i18n="valvePlugPolarityCaption"></figcaption>
+              </figure>
               <div class="meter-visualization-actions" role="group" data-i18n-aria-label="relay1VisualizationLabel">
                 <a href="electrical-valve.html" data-i18n="meterWiringVisualization"></a>
                 <a href="electrical-valve.html" target="_blank" rel="noopener noreferrer" data-i18n="meterWiringVisualizationNewTab"></a>
@@ -156,7 +209,7 @@
             <li>
               <p data-i18n="configureTerminalAdjustCable"></p>
               <figure class="guide-figure guide-figure-contain">
-                <img src="assets/buildityourself/pg9-cable-slack.svg" width="660" height="440" loading="lazy" alt="" data-i18n-alt="configureTerminalAdjustCableAlt">
+                <img src="assets/buildityourself/pg9-cable-slack.svg#two-pin" width="660" height="440" loading="lazy" alt="" data-i18n-alt="configureTerminalAdjustCableAlt">
               </figure>
             </li>
           </ol>
@@ -188,13 +241,50 @@
               </figure>
             </li>
             <li>
+              <p><strong data-i18n="configureTerminalStrip"></strong> <span data-i18n="configureTerminalStripNote"></span></p>
               <figure class="guide-figure guide-figure-contain">
                 <img src="assets/buildityourself/terminal-wire-strip.webp" width="580" height="380" loading="lazy" alt="" data-i18n-alt="configureTerminalStripAlt">
               </figure>
             </li>
             <li data-i18n="configureTerminalFerrules"></li>
-            <li data-i18n="configureTerminalUnplug"></li>
-            <li data-i18n="configureDetectorConnect"></li>
+            <li>
+              <p><strong data-i18n="configureDetectorPlug"></strong> <span data-i18n="configureTerminalUnplug"></span></p>
+              <div class="manual-shot-grid">
+                <figure class="guide-figure guide-figure-contain">
+                  <svg class="connection-board" viewBox="-20 -20 760 790" width="760" height="790" role="img" data-i18n-aria-label="detectorWiringConnectorAlt">
+                    <use href="assets/buildityourself/connection-board.svg#board"></use>
+                    <g fill="#eff7fb" font-family="sans-serif" font-size="12" font-weight="700" aria-hidden="true">
+                      <text x="76" y="627" data-i18n="boardRelay1"></text>
+                      <text x="194" y="627" data-i18n="boardRelay2"></text>
+                      <text x="356" y="627" data-i18n="boardWaterMeter"></text>
+                      <text x="517" y="627" data-i18n="boardSensor"></text>
+                    </g>
+                    <g class="board-removal" aria-hidden="true">
+                      <use href="assets/buildityourself/connection-board.svg#header-3" x="517" y="633"></use>
+                      <use class="board-lift-arrow" href="assets/buildityourself/connection-board.svg#lift-arrow" x="586" y="587"></use>
+                      <use class="board-plug" href="assets/buildityourself/connection-board.svg#detector-plug"></use>
+                    </g>
+                    <rect x="512" y="630" width="148" height="74" rx="2" fill="none" stroke="#fff" stroke-width="3"/>
+                    <rect x="512" y="630" width="148" height="74" rx="2" fill="none" stroke="#ff5259" stroke-width="1.8"/>
+                    <circle cx="651" cy="613" r="16" fill="#b91720" stroke="#fff" stroke-width="2"/>
+                    <text x="651" y="619" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" fill="#fff">4</text>
+                  </svg>
+                </figure>
+                <figure class="guide-figure guide-figure-contain">
+                  <img src="assets/buildityourself/terminal-block-removal.svg" width="640" height="665" loading="lazy" alt="" data-i18n-alt="configureTerminalRemovalAlt">
+                </figure>
+              </div>
+            </li>
+            <li>
+              <p data-i18n="configureDetectorConnect"></p>
+              <figure class="guide-figure guide-figure-contain">
+                <svg class="connection-board" viewBox="0 0 760 520" width="760" height="520" role="img" data-i18n-aria-label="detectorPlugPolarityAlt" fill="#fff" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle">
+                  <use href="assets/buildityourself/three-pin-wiring.svg#powered"></use>
+                  <text x="401" y="68" font-size="34" data-i18n="detectorSignalLabel"></text>
+                </svg>
+                <figcaption data-i18n="threePinPlugCaption"></figcaption>
+              </figure>
+            </li>
             <li data-i18n="configureTerminalRefit"></li>
             <li>
               <p data-i18n="configureTerminalAdjustCable"></p>
@@ -205,22 +295,6 @@
           </ol>
           <h3 data-i18n="detectorWiringTitle"></h3>
           <p data-i18n="detectorWiringIntro"></p>
-          <figure class="guide-figure guide-figure-contain">
-            <svg class="connection-board" viewBox="-20 500 760 260" width="760" height="260" role="img" data-i18n-aria-label="detectorWiringConnectorAlt">
-              <use href="assets/buildityourself/connection-board.svg#board"></use>
-              <g fill="#eff7fb" font-family="sans-serif" font-size="12" font-weight="700" aria-hidden="true">
-                <text x="76" y="627" data-i18n="boardRelay1"></text>
-                <text x="194" y="627" data-i18n="boardRelay2"></text>
-                <text x="356" y="627" data-i18n="boardWaterMeter"></text>
-                <text x="517" y="627" data-i18n="boardSensor"></text>
-              </g>
-              <rect x="512" y="630" width="148" height="74" rx="2" fill="none" stroke="#fff" stroke-width="3"/>
-              <rect x="512" y="630" width="148" height="74" rx="2" fill="none" stroke="#ff5259" stroke-width="1.8"/>
-              <circle cx="651" cy="613" r="16" fill="#b91720" stroke="#fff" stroke-width="2"/>
-              <text x="651" y="619" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" fill="#fff">4</text>
-            </svg>
-            <figcaption data-i18n="detectorWiringConnectorCaption"></figcaption>
-          </figure>
           <p class="dimension-highlight"><strong>SENSOR = SIG</strong><span data-i18n="detectorWiringMiddlePin"></span></p>
           <p class="dimension-highlight"><strong>≤ 200 mA</strong><span data-i18n="detectorWiringCurrentLimit"></span></p>
           <div class="table-scroll" tabindex="0">

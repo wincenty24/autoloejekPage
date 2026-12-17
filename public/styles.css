@@ -852,6 +852,23 @@ a.component-card { cursor: pointer; }
 }
 
 .connection-board { display:block; width:100%; height:auto; }
+/* Match the four-second removal shown in the connector close-ups. */
+.board-removal { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .board-removal { display:inline; }
+  .board-plug { animation:board-lift 4s ease-in-out infinite; filter:drop-shadow(0 3px 3px #00132e80); }
+  .board-lift-arrow { animation:board-arrow 4s ease-in-out infinite; }
+}
+@keyframes board-lift {
+  0%, 15%, 100% { transform:translateY(0); opacity:1; }
+  56%, 85% { transform:translateY(-123px); opacity:1; }
+  92% { transform:translateY(-123px); opacity:0; }
+  93% { transform:translateY(0); opacity:0; }
+}
+@keyframes board-arrow {
+  0%, 43%, 92%, 100% { opacity:0; }
+  56%, 85% { opacity:1; }
+}
 
 .assembly-wiring path { fill:none; stroke-width:6; stroke-linejoin:round; }
 .assembly-wiring [data-meter-cable] { stroke:#328bd2; }

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="364" viewBox="0 0 910 364">
+  <title>Two-core solenoid valve cable passing through the gland nut and body</title>
+  <rect width="910" height="364" fill="#fff"/>
+  <g stroke="#22496a" stroke-width="3">
+    <path d="M637.5 59.5h37v102h-37zM637.5 198.5h37v101h-37z" fill="#eaf1f6"/>
+    <path d="M460.5 134h85l16-27h75v59h-176zM460.5 230h85l16 27h75v-59h-176z" fill="#b5d6e7"/>
+    <path d="M263 166v-21l21-38h69l27 22v37zM263 198v21l21 38h69l27-22v-37z" fill="#5c8dac"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M124 251.5C182 251.5 177 182 246 182H716" stroke="#212b3a" stroke-width="13"/>
+    <path d="M124 248C181 248 176 178.5 246 178.5H710" stroke="#758494" stroke-width="2"/>
+    <path d="M775 158H798M775 206H798" stroke="#b27341" stroke-width="2.8"/>
+    <path d="M711 178C733 178 747 158 775 158" stroke="#c65534" stroke-width="4"/>
+    <path d="M711 186C733 186 747 206 775 206" stroke="#366fb7" stroke-width="4"/>
+    <path d="M288 305H593" stroke="#2855de" stroke-width="3.5"/>
+  </g>
+  <path d="M591 299L602 305L591 311Z" fill="#2855de" stroke="#2855de" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>
